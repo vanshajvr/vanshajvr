@@ -1,32 +1,29 @@
 # Hi, I'm Vanshaj 👋
 
-**Instrumentation & Test Automation | Python · PyVISA/SCPI · OPC-UA**
+**R&D / Instrumentation Software Engineering | Python · PyVISA/SCPI · OPC-UA**
 
-I build software that automates real measurement hardware — replacing manual/LabVIEW-style workflows with Python-driven acquisition, GUI, and analysis pipelines. Currently in my final year, aiming for a role in industrial automation / test & measurement (T&M).
+I design and build software for instrumentation and test systems — driver abstractions, protocol layers, and automation frameworks that make lab hardware programmable, testable, and hardware-agnostic. Currently in my final year, aiming for R&D / software engineering roles in test & measurement.
 
 ---
 
 ### 🔧 What I've built
 
-**Automated Capacitance Bridge Measurement Suite**
-- Drives a precision capacitance bridge, a dielectric test fixture, and an environmental (temperature/humidity) sensor over PyVISA/SCPI — replacing a manual, LabVIEW-style workflow
-- 3-tab Tkinter GUI: live dashboard, time-series/frequency-sweep acquisition, statistical & uncertainty analysis
-- Full measurement-uncertainty pipeline following standard metrology practice (GUM-aligned Monte Carlo evaluation)
+**IRIS — Instrument-agnostic Real-time Interface Suite**
+- Generalized driver-abstraction framework for lab instruments, modeled loosely on the IVI class-driver pattern, so acquisition software isn't hardwired to a single device
+- Modular architecture: core driver interface, SCPI protocol layer over PyVISA, an auto-discovery instrument registry (via `*IDN?`), and a PySide6 + pyqtgraph live dashboard with hot-swappable drivers
+- Real capacitance-bridge driver alongside simulated and replay drivers, so the suite can be tested and demoed without physical hardware
+- Full pytest suite covering protocol, drivers, and registry behavior
+- In progress: an OPC-UA bridge (via `asyncua`) to expose live measurement data as a second output alongside CSV logging
 
 **MEMS – Metrology Experiment Management System**
 - FastAPI + SQLAlchemy backend for managing research projects, experiments, datasets, and analysis
 - Relational schema: Projects → Experiments → Datasets → Analysis
 
-**🚧 In progress: instrument-agnostic automation framework**
-- Generalized driver-template system (loosely modeled on the IVI class-driver pattern) so a measurement suite isn't locked to one instrument
-- Building out a capacitance-bridge driver first
-- Next: an OPC-UA bridge (via `asyncua`) to expose live measurement data as a second output alongside CSV logging
-
 ---
 
 ### 🧰 Toolbox
 
-`Python` `PyVISA` `SCPI` `FastAPI` `SQLAlchemy` `Pydantic` `Tkinter` `OPC-UA (asyncua)` `Pandas/NumPy` `Data Acquisition` `Measurement Uncertainty (GUM)`
+`Python` `PyVISA` `SCPI` `OPC-UA (asyncua)` `PySide6` `pyqtgraph` `pytest` `FastAPI` `SQLAlchemy` `Pydantic` `Pandas/NumPy` `Modular/Driver Architecture`
 
 ---
 
