@@ -1,32 +1,43 @@
 # Hi, I'm Vanshaj 👋
 
-**R&D / Instrumentation Software Engineering | Python · PyVISA/SCPI · OPC-UA**
+**Data & Product Analytics · Applied AI | Python · SQL · FastAPI**
 
-I design and build software for instrumentation and test systems — driver abstractions, protocol layers, and automation frameworks that make lab hardware programmable, testable, and hardware-agnostic. Currently in my final year, aiming for R&D / software engineering roles in test & measurement.
-
----
-
-### 🔧 What I've built
-
-**IRIS: Instrument-agnostic Real-time Interface Suite**
-- Generalized driver-abstraction framework for lab instruments, modeled loosely on the IVI class-driver pattern, so acquisition software isn't hardwired to a single device
-- Modular architecture: core driver interface, SCPI protocol layer over PyVISA, an auto-discovery instrument registry (via `*IDN?`), and a PySide6 + pyqtgraph live dashboard with hot-swappable drivers
-- Real capacitance-bridge driver alongside simulated and replay drivers, so the suite can be tested and demoed without physical hardware
-- Full pytest suite covering protocol, drivers, and registry behavior
-- In progress: an OPC-UA bridge (via `asyncua`) to expose live measurement data as a second output alongside CSV logging
-
-**MEMS: Metrology Experiment Management System**
-- FastAPI + SQLAlchemy backend for managing research projects, experiments, datasets, and analysis
-- Relational schema: Projects → Experiments → Datasets → Analysis
+I turn messy real-world data into things people can actually use: dashboards, alerts, and small AI-powered tools. Final-year Instrumentation & Control Engineering student at NSUT (graduating 2027), looking for **data analyst, product analyst, and applied-AI roles**. A summer internship at CSIR-NPL, India's national metrology institute, is where I picked up the habit of checking data carefully before trusting it.
 
 ---
 
-### 🧰 Toolbox
+## 📊 Selected work
 
-`Python` `PyVISA` `SCPI` `OPC-UA (asyncua)` `PySide6` `pyqtgraph` `pytest` `FastAPI` `SQLAlchemy` `Pydantic` `Pandas/NumPy` `Modular/Driver Architecture`
+### [aqi-sql](https://github.com/vanshajvr/aqi-sql): Delhi air quality analysis · [live](https://aqi-sql.onrender.com/)
+- SQL-first analysis of CPCB data: 2015–2020 station history (37 stations, ~36,000 daily readings) plus a live "right now" view from CPCB's API
+- Joins weather and NASA fire-detection data; includes a rule-based next-day "bad air tomorrow" alert
+- FastAPI backend, Plotly and MapLibre dashboard, CI/CD, deployed on Render
+- Next: extending the analysis beyond Delhi to more states
+
+### [TalentScout](https://github.com/vanshajvr/TalentScout): AI hiring assistant · [live](https://talentscout-n2bb.onrender.com)
+- Resume parsing → LLM-generated technical and behavioral interview → recruiter dashboard
+- Deterministic state machine controls the flow; the LLM only extracts fields and generates questions, behind a provider-agnostic interface (Groq in production, Ollama locally)
+- Multi-tenant with org isolation and role-based access; FastAPI, SQLAlchemy, PostgreSQL (Neon), pytest suite in progress
+
+### American Express Product Analytics Track: semi-finalist
+- Analyzed clickstream and behavioral data on customer offer interactions with Python and pandas
+- Cleaned and validated raw records, then answered 6 business questions on conversion rate, spend-based segmentation, and engagement
+
+### Engineering background
+- **IRIS**: instrument-agnostic driver framework (PyVISA/SCPI, OPC-UA bridge, live PySide6 dashboard), built from my CSIR-NPL internship work → [iris-lab](https://github.com/vanshajvr/iris-lab)
+- **MEMS**: FastAPI + SQLAlchemy backend for managing research experiments, datasets, and analysis
 
 ---
 
-### 📫 Reach me
+## 🧰 Toolbox
 
-[LinkedIn](https://linkedin.com/in/vanshaj-verma-538b39197) · [X/Twitter](https://twitter.com/vanshajverma60)
+`Python` `SQL (PostgreSQL)` `pandas` `NumPy` `Plotly` `FastAPI` `SQLAlchemy` `Pydantic` `pytest` `LLM APIs (Groq)` `Docker` `PyVISA/SCPI` `OPC-UA`
+
+## 🔭 Currently
+
+- Building up product-analytics fundamentals: funnels, retention/cohorts, A/B testing
+- Growing aqi-sql into a multi-state analysis
+
+## 📫 Reach me
+
+[LinkedIn](https://www.linkedin.com/in/vanshaj-verma-538b39197) · [X/Twitter](https://x.com/vanshajverma60)
